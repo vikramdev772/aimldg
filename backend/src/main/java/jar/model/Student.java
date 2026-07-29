@@ -25,7 +25,7 @@ public class Student {
     }
 
     public String getIp() {
-        return ip;
+        return this.ipadd;
     }
 
     public void setName(String name) {
@@ -37,7 +37,7 @@ public class Student {
     }
 
     public void setIp(String i) {
-        this.ip = i;
+        this.ipadd = i;
     }
 
 }
