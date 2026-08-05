@@ -1,7 +1,7 @@
 package jar.model;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -9,36 +9,47 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "students")
 public class Student {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long id;
+    private Long id;
+
     private String name;
-    @Column(unique=true)
     private String email;
     private String ip;
 
+    public Student() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public String getName() {
-        return this.name;
+        return name;
     }
-
-    public String getEmail() {
-        return this.email;
-    }
-
-  public String getIp() {
-    return this.ip;
-}
 
     public void setName(String name) {
         this.name = name;
     }
 
-    public void setEmail(String e) {
-        this.email = e;
+    public String getEmail() {
+        return email;
     }
 
-    public void setIp(String i) {
-        this.ip = i;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
+    public String getIp() {
+        return ip;
+    }
+
+    public void setIp(String ip) {
+        this.ip = ip;
+    }
 }
