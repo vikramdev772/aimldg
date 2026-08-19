@@ -5,14 +5,13 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
+import jar.dto.StudentDTO;
 import jar.model.Student;
 import jar.repo.StudentRepo;
+import jar.services.StudentService;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -21,9 +20,18 @@ public class St {
     @Autowired
     StudentRepo db;
 
-    @GetMapping()
-    Map<Object, Object> m1() {
+    private final StudentService studentService;
+
+    @Autowired
+    public St(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
+    @GetMapping
+    public Map<Object, Object> m1() {
+
         Map<Object, Object> res = new HashMap<>();
+
         res.put("msg", "welcome to get api");
         res.put("status", 200);
         res.put("data", m3());
@@ -31,30 +39,46 @@ public class St {
         return res;
     }
 
-    @PostMapping()
-    Map<Object, Object> m2(@RequestBody Student d) {
+    @PostMapping
+    public Map<Object, Object> m2(@RequestBody Student d) {
+
         Map<Object, Object> res = new HashMap<>();
-        res.put("msg", "welcome to Post api");
-        res.put("status", 201);
-        String name = d.getName();
-        String email = d.getEmail();
-        String ip = d.getIp();
+
         Student s = new Student();
-        s.setName(name);
-        s.setEmail(email);
-        s.setIp(ip);
 
-        System.out.println("\n\t check 1 : " + d.getName());
-        System.out.println("\n\t check 1 : " + d.getEmail());
-        System.out.println("\n\t check 1 : " + d.getIp());
+        s.setName(d.getName());
+        s.setEmail(d.getEmail());
+        s.setIp(d.getIp());
 
-        db.save(s);
+        Student saved = db.save(s);
+
+        res.put("msg", "Student Created Successfully");
+        res.put("status", 201);
+        res.put("id", saved.getId());
 
         return res;
     }
 
-    List<Student> m3() {
+    public List<Student> m3() {
         return db.findAll();
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<StudentDTO> updateStudent(
+            @PathVariable Long id,
+            @RequestBody StudentDTO studentDto) {
+
+        StudentDTO updatedStudent = studentService.updateStudent(id, studentDto);
+
+        return ResponseEntity.ok(updatedStudent);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id) {
+
+        studentService.deleteStudent(id);
+
+        return ResponseEntity.ok("Student Deleted Successfully");
     }
 
 }
