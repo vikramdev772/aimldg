@@ -15,7 +15,7 @@ import jar.model.Student;
 import jar.repo.StudentRepo;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/students")
 public class St {
 
     @Autowired
